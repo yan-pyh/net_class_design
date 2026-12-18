@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTTP 实验室</title>
+<link rel="stylesheet" href="/style.css"><link rel="icon" href="/mark.svg">
+<header><div class="wrap line">
+  <a class="brand" href="/"><img src="/mark.svg" alt="HTTP 实验室首页"></a>
+  <span class="host"></span><a id="switch" href="http://site2.localhost:8080/">校园资料室 ↗</a>
+</div></header>
+<main class="wrap">
+  <div class="intro line">
+    <div><h1>请求与响应</h1><p>输入本机路径，或选择示例，查看服务器返回的报文。</p></div>
+    <img src="/hero.svg" alt="">
+  </div>
+  <div class="workspace">
+    <section class="composer" aria-label="发送请求">
+      <div class="line"><h2>发送请求</h2>
+        <div class="tabs"><button aria-pressed="true">GET</button><button aria-pressed="false">POST</button></div>
+      </div>
+      <div class="row">
+        <input id="path" aria-label="本机请求路径" value="/files/" placeholder="/files/" spellcheck="false">
+        <button id="retry" class="primary">发送 →</button>
+      </div>
+      <nav aria-label="常用路径">
+        <a href="/files/"><b>200</b>文件目录<code>/files/</code></a>
+        <a href="/files"><b>301</b>目录跳转<code>/files</code></a>
+        <a href="/private/"><b>403</b>禁止访问<code>/private/</code></a>
+        <a href="/missing"><b>404</b>找不到页面<code>/missing</code></a>
+      </nav>
+      <form method="post" action="/submit" hidden>
+        <label>昵称<input name="昵称" required maxlength="30" placeholder="输入昵称"></label>
+        <label>内容<input name="内容" required maxlength="200" placeholder="输入要回显的文字"></label>
+        <button class="primary">提交表单 →</button>
+      </form>
+    </section>
+    <section class="console" aria-label="响应结果">
+      <div class="line title"><h2>响应控制台</h2><a id="open" href="/files/" target="_blank" rel="noopener">打开页面 ↗</a></div>
+      <code id="route"></code>
+      <h3 aria-live="polite" id="status">等待响应</h3>
+      <p id="hint"></p>
+      <div class="line rule">
+        <div class="views"><button aria-pressed="true">响应头</button><button aria-pressed="false">响应正文</button></div>
+        <button id="copy">复制</button>
+      </div>
+      <pre tabindex="0"></pre>
+    </section>
+  </div>
+</main>
+<footer class="wrap line"><span>计算机网络课程设计</span><code>HTTP/1.1 · Python Socket</code></footer>
+<noscript><style>form[hidden]{display:grid!important}.console,.row,.tabs{display:none}</style></noscript>
+<script src="/app.js"></script></html>

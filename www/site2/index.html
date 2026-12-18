@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>校园资料室</title>
+<link rel="stylesheet" href="/style.css"><link rel="icon" href="/mark.svg">
+<header><a href="/" class="brand"><img src="/mark.svg" alt="校园资料室首页"></a>
+  <a id="switch" href="http://site1.localhost:8080/">HTTP 实验室 ↗</a>
+</header>
+<main>
+  <section class="cover">
+    <div><h1>校园资料室</h1>
+      <p>计算机网络课程的随堂笔记、报文示例与实验记录单。</p>
+      <a class="primary" href="#message">写留言 ↓</a>
+    </div>
+    <img src="/campus.png" alt="秋天的校园里，一名学生骑车经过图书馆">
+  </section>
+  <section class="spread">
+    <div><h2>课程资料</h2><a href="/files/">全部文件 ↗</a></div>
+    <div class="list">
+      <div><a href="/files/notes.txt">虚拟主机笔记<small>notes.txt</small></a><a href="/files/notes.txt" download aria-label="下载虚拟主机笔记">下载 ↓</a></div>
+      <div><a href="/files/http.txt">HTTP 请求报文速查<small>http.txt</small></a><a href="/files/http.txt" download aria-label="下载 HTTP 请求报文速查">下载 ↓</a></div>
+      <div><a href="/files/lab.txt">实验记录单<small>lab.txt</small></a><a href="/files/lab.txt" download aria-label="下载实验记录单">下载 ↓</a></div>
+    </div>
+  </section>
+  <section class="spread" id="message">
+    <div><h2>课间留言</h2><p>仅回显本次提交，不保存。</p></div>
+    <div>
+      <form method="post" action="/submit">
+        <label>昵称<input name="昵称" placeholder="怎么称呼你？" maxlength="30" required></label>
+        <label><span id="count">0 / 200</span>留言<textarea name="留言" rows="3" maxlength="200" required placeholder="写下实验中遇到的问题或发现"></textarea></label>
+        <button class="primary">提交留言 →</button>
+      </form>
+      <p role="status"></p>
+      <div id="reply" hidden><blockquote></blockquote><strong></strong><button>再写一条 →</button></div>
+    </div>
+  </section>
+</main>
+<dialog aria-labelledby="title">
+  <button aria-label="关闭预览">×</button><h2 id="title"></h2>
+  <pre></pre><a class="primary" download>下载文件 ↓</a>
+</dialog>
+<footer class="host"></footer>
+<script src="/app.js"></script></html>

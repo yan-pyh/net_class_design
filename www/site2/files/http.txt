@@ -1,0 +1,9 @@
+HTTP 请求报文速查
+
+GET /files/ HTTP/1.1
+Host: site2.localhost:8080
+Connection: keep-alive
+
+请求行由方法、请求目标、协议版本构成。
+首部后有一个空行。这个 GET 请求没有正文。
+试着去 HTTP 实验室比较 /files 和 /files/ 的响应。
